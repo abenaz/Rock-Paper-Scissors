@@ -11,6 +11,15 @@ class Player:
         pass
 
 
+class AllRockPlayer(Player):
+    """A player that always plays rock."""
+    def move(self):
+        return 'rock'
+
+    def learn(self, my_move, their_move):
+        pass
+
+
 class RandomPlayer(Player):
     """A player that chooses its move randomly."""
     def move(self):
@@ -113,7 +122,7 @@ def get_opponent():
         choice = input("\nEnter your choice(1-4): ")
 
         if choice == "1":
-            return Player()
+            return AllRockPlayer()
         elif choice == "2":
             return ReflectPlayer()
         elif choice == "3":
